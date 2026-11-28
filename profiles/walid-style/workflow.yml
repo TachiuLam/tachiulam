@@ -38,7 +38,6 @@ jobs:
           SHOW_AI_CODE_TIME: false
           SHOW_AI_CODING: false
 
-          LANGUAGES_COUNT: 6
           SYMBOL_VERSION: 3
 
           # Coloured bars instead of block characters
