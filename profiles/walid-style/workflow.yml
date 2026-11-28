@@ -25,10 +25,13 @@ jobs:
 
       - name: Render stats into README
         env:
-          # Preferred: OAuth token from https://wakatime.com/settings/api-key
+          # Personal OAuth token from https://wakatime.com/oauth
+          # (API keys are write-only and cannot read stats)
           WAKATIME_OAUTH_TOKEN: ${{ secrets.WAKATIME_OAUTH_TOKEN }}
-          # Fallback: the legacy api_key (only works if it holds an OAuth token)
+          # Fallback: the legacy secret, only useful if it holds a token
           WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
+          # Which stat blocks to render inside the section
+          DIMENSIONS: languages,editors
         run: python3 scripts/update_wakatime.py
 
       # Runs even when the step above fails, so the error log reaches the

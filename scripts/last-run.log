@@ -1,9 +1,12 @@
-auth: api key present, length=41
+dims=languages user=tachiulam
 FAIL: could not load last_7_days stats
 Traceback (most recent call last):
-  File "/home/runner/work/tachiulam/tachiulam/scripts/update_wakatime.py", line 113, in main
-    week = api("/users/current/stats/last_7_days")
-  File "/home/runner/work/tachiulam/tachiulam/scripts/update_wakatime.py", line 57, in api
-    raise RuntimeError(f"HTTP {e.code} on {path}: {body}") from None
-RuntimeError: HTTP 403 on /users/current/stats/last_7_days: {"error": "API Keys are only for plugins, use your personal oauth token (https://wakatime.com/oauth) instead."}
+  File "/Users/tachiu/Project/Coding/tachiulam/scripts/update_wakatime.py", line 171, in main
+    credential()
+    ~~~~~~~~~~^^
+  File "/Users/tachiu/Project/Coding/tachiulam/scripts/update_wakatime.py", line 63, in credential
+    raise RuntimeError(
+    ...<2 lines>...
+    )
+RuntimeError: no credential: set WAKATIME_OAUTH_TOKEN. Get a personal token at https://wakatime.com/oauth
 
