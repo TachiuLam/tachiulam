@@ -1,12 +1,12 @@
 dims=languages user=tachiulam
 FAIL: could not load last_7_days stats
 Traceback (most recent call last):
-  File "/Users/tachiu/Project/Coding/tachiulam/scripts/update_wakatime.py", line 171, in main
+  File "/home/runner/work/tachiulam/tachiulam/scripts/update_wakatime.py", line 171, in main
     credential()
     ~~~~~~~~~~^^
-  File "/Users/tachiu/Project/Coding/tachiulam/scripts/update_wakatime.py", line 63, in credential
+  File "/home/runner/work/tachiulam/tachiulam/scripts/update_wakatime.py", line 70, in credential
     raise RuntimeError(
-    ...<2 lines>...
+    ...<4 lines>...
     )
-RuntimeError: no credential: set WAKATIME_OAUTH_TOKEN. Get a personal token at https://wakatime.com/oauth
+RuntimeError: 'waka_4e05...' is a WakaTime API Key, which is write-only and can only send coding activity from IDE plugins — every read call returns 403/401. Get an OAuth token at https://wakatime.com/oauth and store that instead.
 
