@@ -1,4 +1,4 @@
-name: Waka Readme
+name: Waka Readme (Minimal)
 
 on:
   schedule:
@@ -8,7 +8,7 @@ on:
 
 jobs:
   update-readme:
-    name: Update WakaTime stats
+    name: Update language stats
     runs-on: ubuntu-latest
     steps:
       - uses: anmol098/waka-readme-stats@master
@@ -16,15 +16,15 @@ jobs:
           WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
 
-          # Must match <!--START_SECTION:waka--> in README.md
-          SECTION_NAME: waka
+          SECTION_NAME: waka-minimal
 
+          # Keep it short: only the essentials
           SHOW_LANGUAGE: true
           SHOW_TOTAL_CODE_TIME: true
           SHOW_UPDATED_DATE: true
-          SHOW_TIMEZONE: true
+          SHOW_TIMEZONE: false
 
-          # Kept off on purpose — this layout stays short
+          # Everything else off — this is the whole point of a minimal profile
           SHOW_OS: false
           SHOW_EDITORS: false
           SHOW_PROJECTS: false
@@ -38,17 +38,9 @@ jobs:
           SHOW_AI_CODE_TIME: false
           SHOW_AI_CODING: false
 
-          LANGUAGES_COUNT: 6
+          LANGUAGES_COUNT: 5
           SYMBOL_VERSION: 3
-
-          # Coloured bars instead of block characters
-          BAR_STYLE: svg
-          BAR_COLOR: "#58A6FF"
-          BAR_TRACK_COLOR: "#21262D"
-          BAR_RADIUS: "3"
-          TEXT_PRIMARY_COLOR: "#E6EDF3"
-          TEXT_SECONDARY_COLOR: "#8B949E"
-
+          BAR_STYLE: text
           LOCALE: en
           UPDATED_DATE_FORMAT: "%d %b %Y"
-          COMMIT_MESSAGE: "chore: update wakatime stats"
+          COMMIT_MESSAGE: "chore: update wakatime stats (minimal)"

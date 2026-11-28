@@ -1,14 +1,10 @@
-<div align="center">
+<h1 align="center">Tachiu Lam</h1>
 
-# Tachiu Lam
+<p align="center"><sub>Go backend · observability · internal platforms</sub></p>
 
-<sub>Go backend · observability · internal platforms</sub>
-
-<br>
-
-[![wakatime](https://wakatime.com/badge/user/ccde16d6-83be-488e-a5c8-d075c88f3d2f.svg)](https://wakatime.com/@tachiulam)
-
-</div>
+<p align="center">
+  <a href="https://wakatime.com/@tachiulam"><img src="https://wakatime.com/badge/user/ccde16d6-83be-488e-a5c8-d075c88f3d2f.svg" alt="WakaTime total"></a>
+</p>
 
 ---
 
@@ -19,6 +15,4 @@
 
 ---
 
-<div align="center">
-<sub><a href="https://wakatime.com/@tachiulam">Live dashboard</a> · <a href="https://github.com/TachiuLam">Repositories</a></sub>
-</div>
+<p align="center"><sub><a href="https://wakatime.com/@tachiulam">Live dashboard</a> · <a href="https://github.com/TachiuLam">Repositories</a></sub></p>

@@ -2,7 +2,9 @@
 
 四个 GitHub Profile 版本，数据全部来自 WakaTime。
 
-> **当前状态**：根目录 `README.md` 已替换为 `walid-style` 版本，`.github/workflows/main.yml` 也已同步为对应配置。原版完整备份在 `profiles/legacy/`。
+> **当前状态**：根目录 `README.md` 已切到 **minimal** 版，`.github/workflows/main.yml` 同步为对应配置（`SECTION_NAME: waka-minimal`）。`walid-style` 版本完整保存在 `profiles/walid-style/`，原版备份在 `profiles/legacy/`。
+
+> **居中写法已统一修正**：早期用 `<div align="center">` 包裹 Markdown 的写法，在 CommonMark 下 HTML block 会于空行处关闭，居中不可靠。现全部改为把 `align` 直接挂在 `<h1>` / `<p>` 上。
 
 ## 先看连通性：为什么不能照抄常见 profile
 
@@ -63,16 +65,21 @@
 
 ## 怎么用
 
-当前根目录已应用 `walid-style`。想切回去或换别的方案：
+当前根目录是 **minimal**。想换别的方案：
 
-1. 把 `profiles/<方案>/README.md` 内容覆盖到根目录 `README.md`。
-2. 把 `profiles/<方案>/workflow.yml` 覆盖到 `.github/workflows/main.yml`。
-3. Secrets 无需新建 —— `WAKATIME_API_KEY` 和 `GH_TOKEN` 直接复用。
-4. Actions 页面手动跑一次 `workflow_dispatch` 验证。
+```bash
+# 切到某一套
+cp profiles/dashboard/README.md README.md
+cp profiles/dashboard/workflow.yml .github/workflows/main.yml
 
-回退到原版：`cp profiles/legacy/README.md README.md` 并 `cp profiles/legacy/main.yml .github/workflows/main.yml`。
+# 回退到原版
+cp profiles/legacy/README.md README.md
+cp profiles/legacy/main.yml .github/workflows/main.yml
+```
 
-> ⚠️ `assets/header.svg` 和 `assets/divider.svg` 通过 `raw.githubusercontent.com` 绝对路径引用，**首次 push 后才会显示**。在此之前 banner 会裂图。
+Secrets 无需新建 —— `WAKATIME_API_KEY` 和 `GH_TOKEN` 直接复用。切完到 Actions 手动跑一次 `workflow_dispatch` 验证。
+
+> ⚠️ `assets/header.svg` 和 `assets/divider.svg` 通过 `raw.githubusercontent.com` 绝对路径引用，**首次 push 后才会显示**。所以 `walid-style` 在 push 之前 banner 是裂图。
 
 ## 注意事项
 
