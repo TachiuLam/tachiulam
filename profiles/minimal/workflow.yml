@@ -25,6 +25,9 @@ jobs:
 
       - name: Render stats into README
         env:
+          # Preferred: OAuth token from https://wakatime.com/settings/api-key
+          WAKATIME_OAUTH_TOKEN: ${{ secrets.WAKATIME_OAUTH_TOKEN }}
+          # Fallback: the legacy api_key (only works if it holds an OAuth token)
           WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
         run: python3 scripts/update_wakatime.py
 

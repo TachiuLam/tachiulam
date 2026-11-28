@@ -25,6 +25,9 @@ SECTION = "waka"
 BAR_WIDTH = 26
 MAX_LANGS = 5
 
+TOKEN = os.environ.get("WAKATIME_OAUTH_TOKEN", "").strip()
+API_KEY = os.environ.get("WAKATIME_API_KEY", "").strip()
+
 
 def log(msg):
     print(msg)
@@ -33,10 +36,19 @@ def log(msg):
         fh.write(msg + "\n")
 
 
-def api(path, key, **params):
-    params["api_key"] = key
-    url = f"{API}{path}?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={"User-Agent": "profile-readme/1.0"})
+def api(path, **params):
+    """WakaTime dropped api_key auth (403 "API Keys are only for plugins"),
+    so a bearer token is required. api_key is kept only as a fallback."""
+    token = TOKEN
+    url = f"{API}{path}"
+    headers = {"User-Agent": "profile-readme/1.0"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    else:
+        params["api_key"] = API_KEY
+    if params:
+        url += "?" + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
             return json.load(resp)
@@ -89,15 +101,16 @@ def render(week, total_seconds):
 
 def main():
     LOG.write_text("", encoding="utf-8")
-    key = os.environ.get("WAKATIME_API_KEY", "").strip()
 
-    if not key:
-        log("FAIL: WAKATIME_API_KEY is empty — secret not set on the repo")
+    if not TOKEN and not API_KEY:
+        log("FAIL: no credentials. Set WAKATIME_OAUTH_TOKEN (preferred) "
+            "or WAKATIME_API_KEY as a repo secret.")
         return 1
-    log(f"api key present, length={len(key)}")
+    log(f"auth: {'oauth token' if TOKEN else 'api key'} present, "
+        f"length={len(TOKEN or API_KEY)}")
 
     try:
-        week = api("/users/current/stats/last_7_days", key)
+        week = api("/users/current/stats/last_7_days")
     except Exception:
         log("FAIL: could not load last_7_days stats")
         log(traceback.format_exc())
@@ -107,7 +120,7 @@ def main():
     log(f"user={week.get('data', {}).get('username')} langs={len(data.get('languages') or [])}")
 
     try:
-        alltime = api("/users/current/stats/all_time", key)
+        alltime = api("/users/current/stats/all_time")
         total_seconds = (alltime.get("data") or {}).get("total_seconds") or 0
     except Exception as e:
         log(f"WARN: all_time stats unavailable ({e}); omitting total")
