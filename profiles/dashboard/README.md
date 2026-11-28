@@ -10,8 +10,8 @@
 
 <sub>**Where the hours actually go** — pulled straight from WakaTime, rebuilt every morning.</sub>
 
-<!--START_SECTION:waka-dash-->
-<!--END_SECTION:waka-dash-->
+<!--START_SECTION:waka-->
+<!--END_SECTION:waka-->
 
 ---
 

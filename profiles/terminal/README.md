@@ -10,7 +10,7 @@ tachiu@github:~$ stack
 tachiu@github:~$ wakatime --since 2024
 ```
 
-<!--START_SECTION:waka-term-->
-<!--END_SECTION:waka-term-->
+<!--START_SECTION:waka-->
+<!--END_SECTION:waka-->
 
 <p align="center"><sub><code>tachiu@github:~$</code> <a href="https://wakatime.com/@tachiulam">wakatime.com/@tachiulam</a></sub></p>

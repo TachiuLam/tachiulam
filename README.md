@@ -8,7 +8,7 @@
   <a href="https://github.com/TachiuLam"><img src="https://img.shields.io/badge/GitHub-TachiuLam-181717?logo=github&logoColor=white" alt="GitHub"></a>
 </p>
 
-<!--START_SECTION:waka-minimal-->
-<!--END_SECTION:waka-minimal-->
+<!--START_SECTION:waka-->
+<!--END_SECTION:waka-->
 
 <p align="center"><sub><a href="https://wakatime.com/@tachiulam">wakatime.com/@tachiulam</a></sub></p>

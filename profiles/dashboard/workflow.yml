@@ -6,6 +6,9 @@ on:
     - cron: '10 0 * * *'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   update-readme:
     name: Update WakaTime dashboard
@@ -14,9 +17,9 @@ jobs:
       - uses: anmol098/waka-readme-stats@master
         with:
           WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
-          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
 
-          SECTION_NAME: waka-dash
+          SECTION_NAME: waka
 
           # Time is the hero here: what I code in, on what, in which project
           SHOW_LANGUAGE: true

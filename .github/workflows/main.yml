@@ -12,6 +12,9 @@ on:
     paths:
       - '.github/workflows/main.yml'
 
+permissions:
+  contents: write
+
 jobs:
   update-readme:
     name: Update language stats
@@ -20,9 +23,9 @@ jobs:
       - uses: anmol098/waka-readme-stats@master
         with:
           WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
-          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
 
-          SECTION_NAME: waka-minimal
+          SECTION_NAME: waka
 
           # Keep it short: only the essentials
           SHOW_LANGUAGE: true
