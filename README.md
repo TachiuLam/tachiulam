@@ -9,6 +9,20 @@
 </p>
 
 <!--START_SECTION:waka-->
+**Programming Languages:**
+
+```text
+Go        9 hrs 12 mins   ███████████████░░░░░░░░░  64.08 %
+Other     1 hr 37 mins    ███░░░░░░░░░░░░░░░░░░░░░  11.30 %
+YAML      53 mins         █░░░░░░░░░░░░░░░░░░░░░░░   6.16 %
+SQL       51 mins         █░░░░░░░░░░░░░░░░░░░░░░░   5.93 %
+Markdown  28 mins         █░░░░░░░░░░░░░░░░░░░░░░░   3.29 %
+Text      22 mins         █░░░░░░░░░░░░░░░░░░░░░░░   2.58 %
+```
+
+**Total Time:** 1672 hrs 46 mins
+
+*Last Updated on 28 Nov 2026 11:34 UTC*
 <!--END_SECTION:waka-->
 
 <p align="center"><sub><a href="https://wakatime.com/@tachiulam">wakatime.com/@tachiulam</a></sub></p>
