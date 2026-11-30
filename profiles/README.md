@@ -2,7 +2,7 @@
 
 四个 GitHub Profile 版本，数据全部来自 WakaTime。
 
-> **当前状态**：根目录 `README.md` 已切到 **minimal** 版，`.github/workflows/main.yml` 同步为对应配置（`SECTION_NAME: waka-minimal`）。`walid-style` 版本完整保存在 `profiles/walid-style/`，原版备份在 `profiles/legacy/`。
+> **当前状态**：根目录 `README.md` 已切到 **walid-style**（仿 walidbosso，114 行），统计由根 `.github/workflows/main.yml` + `scripts/update_wakatime.py` 维护（区块名 `waka`）。其余方案保留在 `profiles/` 下，原版备份在 `profiles/legacy/`。
 
 > **居中写法已统一修正**：早期用 `<div align="center">` 包裹 Markdown 的写法，在 CommonMark 下 HTML block 会于空行处关闭，居中不可靠。现全部改为把 `align` 直接挂在 `<h1>` / `<p>` 上。
 
@@ -39,7 +39,7 @@
 | **minimal** | 名字 + 一句话 + 3 个徽章 + 语言分布 | ~20 行 | 3 秒看完你是谁 |
 | **dashboard** | 编码时长为唯一主角：语言 / 编辑器 / 项目 / 系统，SVG 彩条 | ~24 行 | 让 WakaTime 数据成为亮点 |
 | **terminal** | 伪终端风格，纯文本统计 | ~20 行 | 低调、工程感 |
-| **walid-style** | 仿 walidbosso 版式：通栏 banner + 打字机 + Alerts 卡片 + 六列技能表 + 折叠区 | ~150 行 | 想要完整视觉层次和装饰感 |
+| **walid-style** | 仿 walidbosso 版式：通栏 banner + 打字机 + Alerts 卡片 + 六列技能表 + 折叠区 | ~114 行 | 想要完整视觉层次和装饰感 |
 
 前三套是「做减法」路线；`walid-style` 是「做结构」路线——视觉元素甚至比原模板更多，但去掉了所有会裂图的坏链。
 
@@ -55,7 +55,8 @@
 | `github-profile-summary-cards` 三张卡 | **移除**，该区块由 WakaTime 语言条替代 |
 | `github-profile-trophy` 奖杯墙 | **移除** |
 | `github-readme-activity-graph` | **移除** |
-| `profile-3d-contrib` 3D 贡献图 | **移除** |
+| `profile-3d-contrib` 3D 贡献图 | **保留**，改由 `.github/workflows/3d-contrib.yml` 自建生成 |
+| 贪吃蛇贡献图 | **保留**，由 `.github/workflows/snake.yml` 推到 `output` 分支 |
 | `reporoster.com` stargazers 墙 | **移除**，保留可用的 `contrib.rocks` |
 | `media.tenor.com` line-divider | 换成分隔 SVG |
 | typing SVG | 保留（域名可用） |
@@ -63,23 +64,33 @@
 | `> [!NOTE]` 等 Alerts | 保留原结构 |
 | 六列技能表格 | 保留结构，内容换成 Go 后端栈 |
 
-## 怎么用
+## 首次启用需要跑两个 workflow
 
-当前根目录是 **minimal**。想换别的方案：
+`walid-style` 里有两张图是由 Action 生成的，**不跑第一次就是裂图**：
+
+| workflow | 产物 | README 里的引用 |
+| --- | --- | --- |
+| `.github/workflows/snake.yml` | 贪吃蛇 SVG，推到 `output` 分支 | `raw.githubusercontent.com/TachiuLam/tachiulam/output/github-snake-darkBlue.svg` |
+| `.github/workflows/3d-contrib.yml` | `profile-3d-contrib/*.svg`，提交到 master | `./profile-3d-contrib/profile-night-view.svg` |
+
+到 Actions 页面分别 `Run workflow` 一次，之后每天定时更新。未跑之前这两处显示替代文字，其余部分不受影响。
+
+WakaTime 统计块由根 `main.yml` 维护，`DIMENSIONS: languages`，不需要额外配置。
+
+## 怎么用
 
 ```bash
 # 切到某一套
 cp profiles/dashboard/README.md README.md
-cp profiles/dashboard/workflow.yml .github/workflows/main.yml
 
-# 回退到原版
+# 回退到最初的原版
 cp profiles/legacy/README.md README.md
 cp profiles/legacy/main.yml .github/workflows/main.yml
 ```
 
-Secrets 无需新建 —— `WAKATIME_API_KEY` 和 `GH_TOKEN` 直接复用。切完到 Actions 手动跑一次 `workflow_dispatch` 验证。
+切换后确认 `<!--START_SECTION:waka-->` 区块仍在——`scripts/update_wakatime.py` 依赖它定位注入点。
 
-> ⚠️ `assets/header.svg` 和 `assets/divider.svg` 通过 `raw.githubusercontent.com` 绝对路径引用，**首次 push 后才会显示**。所以 `walid-style` 在 push 之前 banner 是裂图。
+> ℹ️ banner 与分隔线用**相对路径**（`./assets/*.svg`）引用，因此 README 必须位于仓库根目录；改用绝对 raw 路径则切换分支时会失效。
 
 ## 注意事项
 
@@ -89,10 +100,11 @@ Secrets 无需新建 —— `WAKATIME_API_KEY` 和 `GH_TOKEN` 直接复用。切
   - terminal → `waka-term`
   - walid-style → `waka`（与原有 `main.yml` 默认值一致，可直接替换）
 - 前三个方案 SECTION_NAME 各不相同，是为了能在分支上并行试多个版本。最终只用一套时建议统一改回 `waka`。
-- WakaTime 身份：`tachiulam`，UID `ccde16d6-83be-488e-a5c8-d075c88f3d2f`（官方徽章实测返回 `1,680 hrs 33 mins`）。
+- WakaTime 身份：`tachiulam`，UID `ccde16d6-83be-488e-a5c8-d075c88f3d2f`。最近一次渲染总时长 `1672 hrs 46 mins`。
 - `BAR_STYLE: svg` 生成真正的彩色圆角条；若 GitHub sanitizer 剥离内联 SVG，改回 `text` 降级为字符条。
-- `GH_TOKEN` 需为有 `repo` 写权限的 classic PAT。
+- **`WAKATIME_OAUTH_TOKEN` 必须是 OAuth token**；API key 是只写的，读不到统计数据（历史提交里踩过这个坑）。写回仓库用 `github.token` 即可，不需要额外 PAT。
 - **walid-style 需要核对的内容**：
-  - 技能表里的 `Kafka` / `NATS` / `OpenTelemetry` / `Aliyun SLS` 是按你的告警与日志链路推断的，不对就删。
-  - 社交徽章目前只有 GitHub 和 WakaTime；LinkedIn / 邮箱 / 个人站请自行补。
-  - 顶部 banner 想换配色或文案，改 `assets/header.svg` 即可（纯文本文件，改完重新提交）。
+  - 技能表里的 `Kafka` / `NATS` / `Elasticsearch` / `Loki` 是按你的告警与日志链路推断的，没用过就删掉对应单元格（保持六列结构）。
+  - 社交徽章目前只有 GitHub / WakaTime / 仓库数；LinkedIn / 邮箱 / 个人站请自行补。
+  - 顶部静态文案 `WakaTime-1,672 hrs` 会随时间失真，在意的话删掉，只留官方 badge。
+  - 想换 banner 配色或文案，改 `assets/header.svg` 即可（纯文本，改完提交）。

@@ -1,34 +1,44 @@
 <a href="https://github.com/TachiuLam">
-  <img align="center" src="https://raw.githubusercontent.com/TachiuLam/tachiulam/master/assets/header.svg" width="100%" alt="Tachiu Lam">
+  <img align="center" src="./assets/header.svg" width="100%" alt="Tachiu Lam">
 </a>
 
 <p align="center">
+  <img align="left" src="https://user-images.githubusercontent.com/74038190/212284087-bbe7e430-757e-4901-90bf-4cd2ce3e1852.gif" width="70">
+  <img align="right" src="https://user-images.githubusercontent.com/74038190/212284087-bbe7e430-757e-4901-90bf-4cd2ce3e1852.gif" width="70">
+</p>
+
+<p align="center">
   <a href="https://wakatime.com/@tachiulam">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=17&duration=3200&pause=1200&color=58A6FF&center=true&vCenter=true&width=620&height=45&lines=Go+backend+engineer;Observability+%26+alerting+pipelines;Building+internal+platforms+that+stay+quiet" alt="Typing SVG" />
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=17&duration=3200&pause=1200&color=58A6FF&center=true&vCenter=true&width=640&height=45&lines=Go+backend+engineer;Observability+%26+alerting+pipelines;Building+internal+platforms+that+stay+quiet" alt="Typing SVG" />
   </a>
 </p>
 
-## 𝐇𝐞𝐥𝐥𝐨 𝐭𝐡𝐞𝐫𝐞, 𝐟𝐞𝐥𝐥𝐨𝐰 <𝚌𝚘𝚍𝚎𝚛 />
+---
+
+## 𝐇𝐞𝐥𝐥𝐨 𝐭𝐡𝐞𝐫𝐞, 𝐟𝐞𝐥𝐥𝐨𝐰 <𝚌𝚘𝚍𝚎𝚛 /> <img align="right" src="https://komarev.com/ghpvc/?username=TachiuLam&style=for-the-badge&color=58A6FF" alt="Profile views">
+
+> [!CAUTION]
+> 🔖 Congratulations, you found me.
 
 > [!NOTE]
 > 🔭 Currently building **Go services** — gRPC, message pipelines, and the alerting that watches them.
 
 > [!IMPORTANT]
-> 📚 Currently going deeper into **distributed tracing** and **Kubernetes operators**.
+> 📚 Going deeper into **distributed tracing** and **Kubernetes operators**.
 
 > [!TIP]
-> 📗 If you're working on something in the observability / internal-tooling space, I'd like to hear about it.
+> 📗 Working on something in observability or internal tooling? I'd like to hear about it.
 
 > [!WARNING]
 > ⚠️ I will read your code before I read your README.
 
 <p align="center">
   <a href="https://github.com/TachiuLam" target="_blank"><img src="https://img.shields.io/badge/GitHub-TachiuLam-181717?style=flat-square&logo=github&logoColor=white"/></a>
-  <a href="https://wakatime.com/@tachiulam" target="_blank"><img src="https://img.shields.io/badge/WakaTime-1,680%20hrs-1F8ACB?style=flat-square&logo=wakatime&logoColor=white"/></a>
+  <a href="https://wakatime.com/@tachiulam" target="_blank"><img src="https://img.shields.io/badge/WakaTime-1,672%20hrs-1F8ACB?style=flat-square&logo=wakatime&logoColor=white"/></a>
   <a href="https://github.com/TachiuLam?tab=repositories" target="_blank"><img src="https://img.shields.io/badge/Repositories-21-2E7D32?style=flat-square&logo=gitbook&logoColor=white"/></a>
 </p>
 
-<a href="https://github.com/TachiuLam"><img src="https://raw.githubusercontent.com/TachiuLam/tachiulam/master/assets/divider.svg" width="100%"/></a>
+<a href="https://github.com/TachiuLam"><img src="./assets/divider.svg" width="100%"/></a>
 
 <h3 align="center">【﻿Ｓｋｉｌｌｓ】</h3>
 
@@ -44,40 +54,75 @@
 
 </div>
 
-<a href="https://github.com/TachiuLam"><img src="https://raw.githubusercontent.com/TachiuLam/tachiulam/master/assets/divider.svg" width="100%"/></a>
+<a href="https://github.com/TachiuLam"><img src="./assets/divider.svg" width="100%"/></a>
 
 <h3 align="center">【﻿Ｓｔａｔｓ】</h3>
 
 <p align="center">
   <a href="https://wakatime.com/@tachiulam"><img src="https://wakatime.com/badge/user/ccde16d6-83be-488e-a5c8-d075c88f3d2f.svg" alt="Total time coded since 2024"></a>
   <a href="https://github.com/TachiuLam"><img src="https://img.shields.io/github/followers/TachiuLam?style=for-the-badge&logo=github&logoColor=white&labelColor=0D1117&color=58A6FF" alt="Followers"></a>
+  <a href="https://github.com/TachiuLam?tab=repositories"><img src="https://img.shields.io/github/stars/TachiuLam?affiliations=OWNER&style=for-the-badge&logo=github&logoColor=white&labelColor=0D1117&color=39D353" alt="Stars"></a>
 </p>
 
-<sub align="center">**Where the hours actually go** — pulled from WakaTime, rebuilt every morning.</sub>
+<p align="center"><sub><b>Where the hours actually go</b> — pulled from WakaTime, rebuilt every morning.</sub></p>
 
 <!--START_SECTION:waka-->
+**Programming Languages:**
+
+```text
+Go        9 hrs 12 mins   ███████████████░░░░░░░░░  64.08 %
+Other     1 hr 37 mins    ███░░░░░░░░░░░░░░░░░░░░░  11.30 %
+YAML      53 mins         █░░░░░░░░░░░░░░░░░░░░░░░   6.16 %
+SQL       51 mins         █░░░░░░░░░░░░░░░░░░░░░░░   5.93 %
+Markdown  28 mins         █░░░░░░░░░░░░░░░░░░░░░░░   3.29 %
+Text      22 mins         █░░░░░░░░░░░░░░░░░░░░░░░   2.58 %
+```
+
+**Total Time:** 1672 hrs 46 mins
+
+*Last Updated on 28 Nov 2026 11:34 UTC*
 <!--END_SECTION:waka-->
 
+<p align="center">
+  <a href="https://github.com/TachiuLam"><img src="https://raw.githubusercontent.com/TachiuLam/tachiulam/output/github-snake-darkBlue.svg" alt="Contribution snake" title="Watch the snake eat my contributions"></a>
+</p>
+
 <details open>
-<summary>📈 More</summary>
+<summary>📈 More stats</summary>
 <br>
 
 <p align="center">
-  <a href="https://github.com/TachiuLam"><img src="https://contrib.rocks/image?repo=TachiuLam/tachiulam" alt="Contributors"></a>
+  <a href="https://github.com/TachiuLam"><img src="./profile-3d-contrib/profile-night-view.svg" alt="3D contribution graph" width="100%"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/TachiuLam"><img src="https://moon-svg.minung.dev/moon.svg?theme=basic" width="30" alt="moon"></a>
+  <a href="https://github.com/TachiuLam"><img src="https://contrib.rocks/image?repo=TachiuLam/tachiulam" alt="Contributors"></a>
+  <a href="https://github.com/TachiuLam"><img src="https://moon-svg.minung.dev/moon.svg?theme=basic" width="28" alt="moon"></a>
 </p>
 
 </details>
 
-<a href="https://github.com/TachiuLam"><img src="https://raw.githubusercontent.com/TachiuLam/tachiulam/master/assets/divider.svg" width="100%"/></a>
+<a href="https://github.com/TachiuLam"><img src="./assets/divider.svg" width="100%"/></a>
+
+<details open>
+<summary>📁 More repositories</summary>
+<br>
 
 <p align="center">
-  <a href="#top"><img src="https://img.shields.io/static/v1?label=&message=Back+to+Top&color=0D1117&style=flat&logo=github" alt="Back to Top" /></a>
+  <a href="https://github.com/TachiuLam?tab=repositories"><img src="https://img.shields.io/badge/Browse_all_repositories-0D1117?style=for-the-badge&logo=github&logoColor=58A6FF" alt="All repositories"></a>
+</p>
+
+<p align="center"><sub>Star something if it saved you an afternoon.</sub></p>
+
+</details>
+
+<a href="https://github.com/TachiuLam"><img src="./assets/divider.svg" width="100%"/></a>
+
+<p align="center">
+  <a href="#top"><img align="left" src="https://img.shields.io/static/v1?label=&message=Back+to+Top&color=0D1117&style=flat&logo=github" alt="Back to Top"></a>
+  <a href="#top"><img align="right" src="https://img.shields.io/static/v1?label=&message=Back+to+Top&color=0D1117&style=flat&logo=github" alt="Back to Top"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/TachiuLam"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=15&duration=2800&pause=1500&color=39D353&center=true&vCenter=true&width=520&height=40&lines=Thanks+for+visiting;Have+a+look+at+the+repositories" alt="Thanks"></a>
+  <a href="https://github.com/TachiuLam"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=15&duration=2800&pause=1500&color=39D353&center=true&vCenter=true&width=520&height=40&lines=Thanks+for+visiting;Have+a+look+at+the+repositories" alt="Thanks for visiting"></a>
 </p>
